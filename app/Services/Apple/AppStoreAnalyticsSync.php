@@ -111,6 +111,9 @@ class AppStoreAnalyticsSync
         }
 
         $chosen = $detailed ?? $standard;
+        if ($detailed !== null && $standard !== null && ! $this->hasDailyFile((string) $detailed['id'])) {
+            $chosen = $standard;
+        }
         if ($chosen === null) {
             throw new RuntimeException('The App Downloads report is not ready yet. A new ongoing request can take 24 to 48 hours.');
         }
@@ -119,6 +122,16 @@ class AppStoreAnalyticsSync
             'id' => (string) $chosen['id'],
             'name' => (string) ($chosen['attributes']['name'] ?? 'App Downloads'),
         ];
+    }
+
+    private function hasDailyFile(string $reportId): bool
+    {
+        $payload = $this->client->get('/v1/analyticsReports/'.$reportId.'/instances', [
+            'filter[granularity]' => 'DAILY',
+            'limit' => 1,
+        ]);
+
+        return ($payload['data'] ?? []) !== [];
     }
 
     /**
