@@ -80,6 +80,7 @@
     $navOpenOverview = $__na && (
         request()->routeIs('admin.dashboard')
         || request()->routeIs('admin.analytics.*')
+        || request()->routeIs('admin.app-ga4.*')
         || request()->routeIs('admin.settings.analytics.*')
         || request()->routeIs('admin.settings.virtual-nail.*')
         || request()->routeIs('admin.virtual-nail-trials.*')

@@ -152,6 +152,7 @@ test('admin can see stored app store downloads', function () {
     $this->actingAs(appleAdmin())
         ->get(route('admin.app-store.index'))
         ->assertOk()
-        ->assertSee('website_footer')
-        ->assertSee('App Store downloads');
+        ->assertSee('Lượt tải app')
+        ->assertSee('Chân trang')
+        ->assertSee('Từ trang web');
 });

@@ -89,6 +89,8 @@ return [
         'analytics' => [
             'property_id' => env('GOOGLE_ANALYTICS_PROPERTY_ID'),
             'credentials_path' => env('GOOGLE_ANALYTICS_CREDENTIALS_PATH', storage_path('app/google-analytics-credentials.json')),
+            'app_property_id' => env('GA4_APP_PROPERTY_ID', '563710339'),
+            'app_stream_id' => env('GA4_APP_STREAM_ID', '16326024651'),
         ],
         'sheets' => [
             'spreadsheet_id' => env('GOOGLE_SHEETS_SPREADSHEET_ID'),
