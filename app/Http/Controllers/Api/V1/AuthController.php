@@ -292,7 +292,7 @@ class AuthController extends Controller
             $merger->merge($token, $user);
         }
 
-        $orders->claimForVerifiedUser($user);
+        $orders->claimForUser($user);
     }
 
     private function ensureLoginNotRateLimited(Request $request): void

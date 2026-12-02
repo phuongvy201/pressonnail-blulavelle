@@ -85,21 +85,12 @@ test('lookup token returns the guest order without authentication', function () 
         ->assertJsonPath('data.order.city', 'Austin');
 });
 
-test('claim attaches guest orders only when the email is verified', function () {
+test('claim attaches guest orders when the account email matches, even if it is not verified', function () {
     $guest = guestOrderFixture();
     $unverified = User::factory()->create([
         'email' => $guest->customer_email,
         'email_verified_at' => null,
     ]);
-
-    $this->actingAs($unverified, 'sanctum')
-        ->postJson('/api/v1/orders/claim')
-        ->assertForbidden()
-        ->assertJsonPath('error.code', 'EMAIL_NOT_VERIFIED');
-
-    expect($guest->fresh()->user_id)->toBeNull();
-
-    $unverified->forceFill(['email_verified_at' => now()])->save();
 
     $this->actingAs($unverified, 'sanctum')
         ->postJson('/api/v1/orders/claim')
@@ -109,13 +100,13 @@ test('claim attaches guest orders only when the email is verified', function () 
     expect($guest->fresh()->user_id)->toBe($unverified->id);
 });
 
-test('social-style verified login claim helper attaches matching guest orders', function () {
+test('claim helper attaches matching guest orders', function () {
     $guest = guestOrderFixture();
     $user = User::factory()->create([
         'email' => $guest->customer_email,
-        'email_verified_at' => now(),
+        'email_verified_at' => null,
     ]);
 
-    expect(app(GuestOrderAccess::class)->claimForVerifiedUser($user))->toBe(1);
+    expect(app(GuestOrderAccess::class)->claimForUser($user))->toBe(1);
     expect($guest->fresh()->user_id)->toBe($user->id);
 });

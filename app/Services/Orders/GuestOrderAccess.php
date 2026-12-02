@@ -111,11 +111,12 @@ class GuestOrderAccess
     }
 
     /**
-     * Attach guest orders to a verified account email.
+     * Attach guest orders whose checkout email matches this account.
+     * Email verification is not required.
      */
-    public function claimForVerifiedUser(User $user): int
+    public function claimForUser(User $user): int
     {
-        if (! $user->hasVerifiedEmail() || ! is_string($user->email) || $user->email === '') {
+        if (! is_string($user->email) || $user->email === '') {
             return 0;
         }
 

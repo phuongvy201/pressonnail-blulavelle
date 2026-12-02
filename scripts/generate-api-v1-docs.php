@@ -776,7 +776,7 @@ $paths = [
             'Claim guest orders for verified account',
             'Orders',
             true,
-            'Attaches orders with matching customer_email and null user_id when the Bearer user has a verified email.',
+            'Attaches orders with matching customer_email and null user_id for the signed-in account. Email verification is not required.',
             []
         ),
     ],

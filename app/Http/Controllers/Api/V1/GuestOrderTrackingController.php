@@ -98,21 +98,13 @@ class GuestOrderTrackingController extends Controller
             return ApiResponse::error('UNAUTHENTICATED', 'Sign in to claim guest orders.', 401);
         }
 
-        if (! $user->hasVerifiedEmail()) {
-            return ApiResponse::error(
-                'EMAIL_NOT_VERIFIED',
-                'Verify your email before guest orders can be added to this account.',
-                403
-            );
-        }
-
-        $claimed = $this->access->claimForVerifiedUser($user);
+        $claimed = $this->access->claimForUser($user);
 
         return ApiResponse::success([
             'claimed' => $claimed,
             'message' => $claimed > 0
                 ? ($claimed === 1 ? '1 guest order was added to your account.' : "{$claimed} guest orders were added to your account.")
-                : 'No guest orders matched your verified email.',
+                : 'No guest orders matched this email.',
         ]);
     }
 }
